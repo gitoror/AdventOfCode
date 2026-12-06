@@ -24,4 +24,23 @@ function solve(input: string): number {
   return topThree.reduce((product, entry) => product * entry.value, 1);
 }
 
-console.log(solve(readInput("01")));
+function solvePart2(input: string): number {
+  const frequencies = countFrequencies(parseNumbers(input));
+  const topThree = Array.from(frequencies.entries())
+    .map(([value, count]) => ({ value, count }))
+    .sort((a, b) => a.count - b.count)
+    .slice(0, 3);
+
+  return topThree.reduce((product, entry) => product * entry.value, 1);
+}
+
+
+const input = readInput("01");
+// Part 1: Find the product of the three most frequent numbers in the input.
+console.log(solve(input));
+
+// Part 2: Find the product of the three least frequent numbers in the input.
+console.log(solvePart2(input));
+
+
+
