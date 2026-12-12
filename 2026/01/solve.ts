@@ -34,13 +34,9 @@ function solvePart2(input: string): number {
   return topThree.reduce((product, entry) => product * entry.value, 1);
 }
 
-
 const input = readInput("01");
 // Part 1: Find the product of the three most frequent numbers in the input.
 console.log(solve(input));
 
 // Part 2: Find the product of the three least frequent numbers in the input.
 console.log(solvePart2(input));
-
-
-
